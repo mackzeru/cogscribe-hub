@@ -76,51 +76,53 @@ export default function Scheduling() {
 
   const isFormValid = selectedDate && selectedTime && selectedMeetingType && branchId;
 
-  return (
-    <div className="min-h-screen bg-background">
-      {/* Sticky Header */}
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b">
-        <div className="container max-w-6xl mx-auto px-4 py-6">
-          <div className="flex items-baseline gap-3">
-            <h1 className="text-4xl font-bold text-foreground">
-              {format(selectedDate, "EEEE, MMMM d")}
-            </h1>
-            <span className="text-xl text-muted-foreground">
-              {format(selectedDate, "yyyy")}
-            </span>
-          </div>
-        </div>
-      </div>
+  const weekday = format(selectedDate, "EEEE");
+  const monthDay = format(selectedDate, "MMMM d");
+  const year = format(selectedDate, "yyyy");
 
-      <div className="container max-w-6xl mx-auto px-4 py-8 space-y-8">
-        {/* Month Pills */}
-        <div className="relative">
+  return (
+    <div className="min-h-screen bg-muted/30">
+      {/* Sticky Header */}
+      <div className="sticky top-0 z-10 bg-[#5C8C24] rounded-b-3xl shadow-lg">
+        <div className="container max-w-6xl mx-auto px-6 py-6 space-y-4">
+          {/* Date Display */}
+          <div className="flex flex-col gap-1 text-white">
+            <p className="text-xl font-light">{weekday}</p>
+            <p className="text-4xl font-black">{monthDay}</p>
+          </div>
+
+          {/* Month/Year Label */}
+          <div className="flex flex-row gap-2 items-center">
+            <p className="text-white font-black text-lg">Months</p>
+            <p className="text-white/80 font-black text-lg">{year}</p>
+          </div>
+
+          {/* Month Pills - Scrollable */}
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setCalendarMonth(subMonths(calendarMonth, 1))}
-              className="shrink-0"
+              className="shrink-0 text-white hover:bg-white/20"
             >
               <ChevronLeft className="h-5 w-5" />
             </Button>
             
             <div className="flex-1 overflow-x-auto scrollbar-hide">
-              <div className="flex gap-2 pb-2">
+              <div className="flex gap-2">
                 {months.map((month, index) => {
                   const isSelected = calendarMonth.getMonth() === index;
                   return (
-                    <Button
+                    <button
                       key={month}
-                      variant={isSelected ? "default" : "outline"}
                       onClick={() => handleMonthChange(index)}
                       className={cn(
-                        "shrink-0 rounded-full px-6",
-                        isSelected && "shadow-lg"
+                        "shrink-0 px-5 py-3 rounded-sm text-white font-normal text-base cursor-pointer select-none transition-all",
+                        isSelected ? "bg-[#758962]" : "bg-[#5C8C24] hover:bg-[#4a7020]"
                       )}
                     >
                       {month}
-                    </Button>
+                    </button>
                   );
                 })}
               </div>
@@ -130,16 +132,25 @@ export default function Scheduling() {
               variant="ghost"
               size="icon"
               onClick={() => setCalendarMonth(addMonths(calendarMonth, 1))}
-              className="shrink-0"
+              className="shrink-0 text-white hover:bg-white/20"
             >
               <ChevronRight className="h-5 w-5" />
             </Button>
           </div>
         </div>
+      </div>
 
-        {/* Calendar */}
-        <Card className="shadow-lg">
-          <CardContent className="p-8">
+      <div className="container max-w-6xl mx-auto px-6 py-8">
+        {/* Main Content Card */}
+        <div className="bg-card rounded-3xl shadow-xl px-8 py-10 space-y-10">
+          {/* Calendar Section */}
+          <div>
+            <div className="mb-6">
+              <p className="text-foreground font-black text-3xl">Select Date</p>
+              <p className="text-[#5C8C24] text-sm font-light">Pick your preferred date</p>
+              <div className="w-full h-[2px] rounded-full bg-[#5C8C24] mt-3"></div>
+            </div>
+            
             <Calendar
               mode="single"
               selected={selectedDate}
@@ -174,108 +185,123 @@ export default function Scheduling() {
                 day: cn(
                   "h-12 w-full p-0 font-normal rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors"
                 ),
-                day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground font-bold",
+                day_selected: "bg-[#5C8C24] text-white hover:bg-[#4a7020] hover:text-white font-bold",
                 day_today: "bg-accent text-accent-foreground font-semibold",
                 day_outside: "text-muted-foreground opacity-50",
                 day_disabled: "text-muted-foreground opacity-50",
               }}
             />
-          </CardContent>
-        </Card>
-
-        {/* Time Slots */}
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Select Time</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Morning Slots */}
-            <Card className="shadow-md">
-              <CardHeader>
-                <CardTitle className="text-lg">Morning</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {morningSlots.map((time) => (
-                  <Button
-                    key={time}
-                    variant={selectedTime === time ? "default" : "outline"}
-                    onClick={() => setSelectedTime(time)}
-                    className={cn(
-                      "w-full justify-start rounded-xl shadow-sm hover:shadow-md transition-all",
-                      selectedTime === time && "shadow-lg font-bold"
-                    )}
-                  >
-                    {time}
-                  </Button>
-                ))}
-              </CardContent>
-            </Card>
-
-            {/* Afternoon Slots */}
-            <Card className="shadow-md">
-              <CardHeader>
-                <CardTitle className="text-lg">Afternoon</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {afternoonSlots.map((time) => (
-                  <Button
-                    key={time}
-                    variant={selectedTime === time ? "default" : "outline"}
-                    onClick={() => setSelectedTime(time)}
-                    className={cn(
-                      "w-full justify-start rounded-xl shadow-sm hover:shadow-md transition-all",
-                      selectedTime === time && "shadow-lg font-bold"
-                    )}
-                  >
-                    {time}
-                  </Button>
-                ))}
-              </CardContent>
-            </Card>
           </div>
-        </div>
 
-        {/* Meeting Type */}
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Meeting Type</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {meetingTypes.map((type) => {
-              const Icon = type.icon;
-              const isSelected = selectedMeetingType === type.id;
-              return (
-                <Card
-                  key={type.id}
-                  className={cn(
-                    "cursor-pointer transition-all shadow-md hover:shadow-lg",
-                    isSelected && "ring-2 ring-primary shadow-lg"
-                  )}
-                  onClick={() => setSelectedMeetingType(type.id)}
-                >
-                  <CardHeader>
-                    <div className="flex items-center gap-3">
-                      <div className={cn(
-                        "p-2 rounded-lg",
-                        isSelected ? "bg-primary text-primary-foreground" : "bg-muted"
-                      )}>
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <CardTitle className="text-base">{type.label}</CardTitle>
+          {/* Time Slots Section */}
+          <div>
+            <div className="mb-6">
+              <p className="text-foreground font-black text-3xl">Time of the day</p>
+              <p className="text-[#5C8C24] text-sm font-light">Book your preferred time</p>
+              <div className="w-full h-[2px] rounded-full bg-[#5C8C24] mt-3"></div>
+            </div>
+
+            <div className="max-w-2xl mx-auto grid md:grid-cols-2 gap-6">
+              {/* Morning Slots */}
+              <div className="flex flex-col">
+                <div className="flex gap-1 font-bold text-lg mb-3">
+                  <p className="text-foreground">Morning</p>
+                  <p className="text-muted-foreground">Session</p>
+                </div>
+                <div className="space-y-3">
+                  {morningSlots.map((time) => (
+                    <div
+                      key={time}
+                      role="button"
+                      onClick={() => setSelectedTime(time)}
+                      className={cn(
+                        "flex justify-center items-center rounded-md cursor-pointer transition-all",
+                        selectedTime === time ? "bg-[#5C8C24] text-white" : "bg-[#F5FAEB] hover:bg-[#e8f4d8]"
+                      )}
+                    >
+                      <div className="py-4 px-6 font-semibold text-sm">{time}</div>
                     </div>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription>{type.description}</CardDescription>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
+                  ))}
+                </div>
+              </div>
 
-        {/* Branch ID Input */}
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Branch Information</h2>
-          <Card className="shadow-md">
-            <CardContent className="pt-6">
+              {/* Afternoon Slots */}
+              <div className="flex flex-col">
+                <div className="flex gap-1 font-bold text-lg mb-3">
+                  <p className="text-foreground">Afternoon</p>
+                  <p className="text-muted-foreground">Session</p>
+                </div>
+                <div className="space-y-3">
+                  {afternoonSlots.map((time) => (
+                    <div
+                      key={time}
+                      role="button"
+                      onClick={() => setSelectedTime(time)}
+                      className={cn(
+                        "flex justify-center items-center rounded-md cursor-pointer transition-all",
+                        selectedTime === time ? "bg-[#5C8C24] text-white" : "bg-[#F5FAEB] hover:bg-[#e8f4d8]"
+                      )}
+                    >
+                      <div className="py-4 px-6 font-semibold text-sm">{time}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Meeting Type Section */}
+          <div>
+            <div className="mb-6">
+              <p className="text-foreground font-black text-3xl">Meeting Type</p>
+              <p className="text-[#5C8C24] text-sm font-light">Select your preferred meeting type</p>
+              <div className="w-full h-[2px] rounded-full bg-[#5C8C24] mt-3"></div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4">
+              {meetingTypes.map((type) => {
+                const Icon = type.icon;
+                const isSelected = selectedMeetingType === type.id;
+                return (
+                  <Card
+                    key={type.id}
+                    className={cn(
+                      "cursor-pointer transition-all shadow-md hover:shadow-lg border-2",
+                      isSelected ? "border-[#5C8C24] bg-[#F5FAEB]" : "border-border hover:border-[#5C8C24]/50"
+                    )}
+                    onClick={() => setSelectedMeetingType(type.id)}
+                  >
+                    <CardHeader>
+                      <div className="flex items-center gap-3">
+                        <div className={cn(
+                          "p-2 rounded-lg",
+                          isSelected ? "bg-[#5C8C24] text-white" : "bg-muted"
+                        )}>
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <CardTitle className="text-base">{type.label}</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <CardDescription>{type.description}</CardDescription>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Branch ID Section */}
+          <div>
+            <div className="mb-6">
+              <p className="text-foreground font-black text-3xl">Branch Information</p>
+              <p className="text-[#5C8C24] text-sm font-light">Enter your branch details</p>
+              <div className="w-full h-[2px] rounded-full bg-[#5C8C24] mt-3"></div>
+            </div>
+
+            <div className="max-w-2xl mx-auto">
               <div className="space-y-2">
-                <label htmlFor="branchId" className="text-sm font-medium">
+                <label htmlFor="branchId" className="text-sm font-medium text-foreground">
                   Branch ID
                 </label>
                 <input
@@ -284,23 +310,26 @@ export default function Scheduling() {
                   value={branchId}
                   onChange={(e) => setBranchId(e.target.value)}
                   placeholder="Enter branch ID"
-                  className="w-full px-4 py-2 rounded-lg border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full px-4 py-3 rounded-lg border-2 border-input bg-background focus:outline-none focus:border-[#5C8C24] transition-colors"
                 />
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </div>
 
-        {/* Schedule Button */}
-        <div className="flex justify-center pb-8">
-          <Button
-            size="lg"
-            onClick={handleSchedule}
-            disabled={!isFormValid}
-            className="px-12 py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all"
-          >
-            Schedule Meeting
-          </Button>
+          {/* Schedule Button */}
+          <div className="flex justify-center pt-4">
+            <Button
+              size="lg"
+              onClick={handleSchedule}
+              disabled={!isFormValid}
+              className={cn(
+                "px-12 py-6 text-lg rounded-xl shadow-lg transition-all font-bold",
+                isFormValid ? "bg-[#5C8C24] hover:bg-[#4a7020]" : ""
+              )}
+            >
+              Schedule Meeting
+            </Button>
+          </div>
         </div>
       </div>
     </div>
