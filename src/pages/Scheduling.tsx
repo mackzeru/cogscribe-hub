@@ -160,35 +160,45 @@ export default function Scheduling() {
                   setSelectedTime(null);
                 }
               }}
+              showOutsideDays={true}
               month={calendarMonth}
               onMonthChange={setCalendarMonth}
               className="w-full"
               classNames={{
-                months: "flex w-full",
-                month: "w-full",
-                caption: isCurrentMonth ? "hidden" : "flex justify-center pt-1 relative items-center mb-4",
-                caption_label: "text-lg font-semibold",
-                nav: "space-x-1 flex items-center",
-                nav_button: cn(
-                  "h-10 w-10 bg-transparent p-0 opacity-50 hover:opacity-100"
+                months: "flex w-full justify-center",
+                month: "w-full max-w-2xl",
+                caption: cn(
+                  "flex justify-center pt-4 relative items-center mb-8",
+                  isCurrentMonth ? "hidden" : ""
                 ),
-                nav_button_previous: "absolute left-1",
-                nav_button_next: "absolute right-1",
+                caption_label: "text-2xl font-bold tracking-wide",
+                nav: "space-x-3 flex items-center",
+                nav_button: cn(
+                  "h-14 w-14 bg-card border border-border p-0 opacity-80 hover:opacity-100 hover:bg-muted rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
+                ),
+                nav_button_previous: "absolute left-4",
+                nav_button_next: "absolute right-4",
                 table: "w-full border-collapse",
-                head_row: "flex w-full",
-                head_cell: "text-muted-foreground rounded-md w-full font-normal text-sm",
-                row: "flex w-full mt-2",
+                head_row: "flex w-full mb-4",
+                head_cell: "text-muted-foreground rounded-xl w-full font-semibold text-base py-4",
+                row: "flex w-full mb-2",
                 cell: cn(
-                  "relative p-0 text-center text-sm focus-within:relative focus-within:z-20 w-full",
-                  "[&:has([aria-selected])]:bg-accent rounded-lg"
+                  "relative p-1 text-center text-base focus-within:relative focus-within:z-20 w-full h-16",
+                  "[&:has([aria-selected])]:bg-accent/20 rounded-xl"
                 ),
                 day: cn(
-                  "h-12 w-full p-0 font-normal rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors"
+                  "h-14 w-14 mx-auto p-0 font-medium rounded-xl transition-all duration-200 hover:bg-muted hover:scale-105 active:scale-95 border-2 border-transparent"
                 ),
-                day_selected: "bg-[#5C8C24] text-white hover:bg-[#4a7020] hover:text-white font-bold",
-                day_today: "bg-accent text-accent-foreground font-semibold",
-                day_outside: "text-muted-foreground opacity-50",
-                day_disabled: "text-muted-foreground opacity-50",
+                day_selected: "bg-gradient-to-br from-[#5C8C24] to-[#4a7020] text-white hover:from-[#4a7020] hover:to-[#3d5c1a] font-bold shadow-lg scale-105 border-2 border-card",
+                day_today: cn(
+                  "bg-card text-foreground font-semibold border-2 border-border shadow-sm",
+                  "hover:border-[#5C8C24]"
+                ),
+                day_outside: "text-muted-foreground opacity-60",
+                day_disabled: "text-muted-foreground opacity-40",
+                day_range_middle: "bg-muted text-foreground",
+                day_range_start: "rounded-l-xl",
+                day_range_end: "rounded-r-xl",
               }}
             />
           </div>
