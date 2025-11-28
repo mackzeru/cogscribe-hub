@@ -22,6 +22,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ImageIcon,
+  Calendar,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -121,6 +122,11 @@ const navigation = [
     name: "CMS",
     href: "/cms",
     icon: Clipboard,
+  },
+  {
+    name: "Calendar",
+    href: "/scheduling",
+    icon: Calendar,
   },
   {
     name: "Image Resizer and Converter",
